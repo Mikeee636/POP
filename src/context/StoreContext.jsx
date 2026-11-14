@@ -59,6 +59,32 @@ if (typeof window !== 'undefined') {
       localStorage.removeItem('popmart_react_current_user');
       localStorage.setItem(DATASET_VERSION_KEY, CURRENT_DATASET_VERSION);
     }
+    // Sinkronkan nama akun default customer jika masih tersimpan nama lama
+    ['popmart_react_current_user', STORAGE_KEYS.ADMIN].forEach((k) => {
+      const raw = localStorage.getItem(k);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.email === 'customer@gmail.com' && parsed?.name === 'Rina Pratama') {
+          parsed.name = 'Customer';
+          localStorage.setItem(k, JSON.stringify(parsed));
+        }
+      }
+    });
+    const rawUsers = localStorage.getItem(STORAGE_KEYS.USERS);
+    if (rawUsers) {
+      const parsedUsers = JSON.parse(rawUsers);
+      if (Array.isArray(parsedUsers)) {
+        let changed = false;
+        const updated = parsedUsers.map((u) => {
+          if (u?.email === 'customer@gmail.com' && u?.name === 'Rina Pratama') {
+            changed = true;
+            return { ...u, name: 'Customer' };
+          }
+          return u;
+        });
+        if (changed) localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(updated));
+      }
+    }
   } catch (err) {
     console.error('LocalStorage sync error:', err);
   }
@@ -182,7 +208,7 @@ export const StoreProvider = ({ children }) => {
       };
     } else if (inputEmail === 'customer@gmail.com' || inputEmail === 'mikel@popmart.com' || inputEmail === 'customer@popmart.co.id' || inputEmail === 'rina.p@email.com') {
       finalData = {
-        name: 'Rina Pratama',
+        name: 'Customer',
         email: 'customer@gmail.com',
         role: 'Customer',
         avatar: ''
@@ -197,7 +223,7 @@ export const StoreProvider = ({ children }) => {
     } else {
       const isRoleAdmin = inputEmail.includes('admin');
       finalData = {
-        name: user.name || (isRoleAdmin ? 'Admin Pop Mart' : 'Rina Pratama'),
+        name: user.name || (isRoleAdmin ? 'Admin Pop Mart' : 'Customer'),
         email: inputEmail || (isRoleAdmin ? 'admin@popmart.com' : 'customer@gmail.com'),
         role: isRoleAdmin ? 'Admin' : 'Customer',
         avatar: ''

@@ -397,7 +397,7 @@ export const DEFAULT_USERS = [
   },
   {
     id: 'USR-002',
-    name: 'Rina Pratama',
+    name: 'Customer',
     email: 'customer@gmail.com',
     phone: '0812-3456-7890',
     role: 'customer',

@@ -193,7 +193,7 @@ export const AuthPage = () => {
                           : 'bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200'
                       }`}
                     >
-                      👑 Admin
+                      Admin
                     </button>
                     <button
                       type="button"
@@ -204,7 +204,7 @@ export const AuthPage = () => {
                           : 'bg-white hover:bg-zinc-100 text-zinc-700 border-zinc-200'
                       }`}
                     >
-                      🛍️ Customer
+                      Customer
                     </button>
                   </div>
 

@@ -32,7 +32,7 @@ export default function Checkout({ params }) {
   })()
 
   const [addressData, setAddressData] = useState({
-    name: currentUser?.name || 'Mikel',
+    name: currentUser?.name || 'Customer',
     phone: '+62 812-3456-7890',
     address: 'Jl. Senopati No. 42, RT 02/RW 03, Senayan, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12190',
   })

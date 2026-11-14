@@ -18,7 +18,7 @@ export default function Account() {
     }
   })()
 
-  const [userName, setUserName] = useState(currentUser?.name || 'Rina Pratama')
+  const [userName, setUserName] = useState(currentUser?.name || 'Customer')
   const [userEmail] = useState(currentUser?.email || 'customer@gmail.com')
   const [userPhone, setUserPhone] = useState('+62 812-3456-7890')
   const [userAddress, setUserAddress] = useState('Jl. Senopati No. 42, RT 02/RW 03, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12190')
@@ -35,7 +35,7 @@ export default function Account() {
     .map((p) => p[0])
     .join('')
     .slice(0, 2)
-    .toUpperCase() || 'RP'
+    .toUpperCase() || 'C'
 
   const saveAddress = (e) => {
     e?.preventDefault()
