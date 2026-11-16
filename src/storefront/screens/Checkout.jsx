@@ -7,8 +7,8 @@ import { SHIPPING } from '../data/catalog'
 import { rp } from '../utils/format'
 
 const SHIP_OPTIONS = [
-  ['LOCAL EXPRESS', 'Estimasi 2–4 hari kerja', SHIPPING],
-  ['GLOBAL EXPRESS', 'Estimasi 7–14 hari kerja', 150000],
+  ['LOCAL EXPRESS', 'Estimasi 2–4 hari kerja', 150000],
+  ['GLOBAL EXPRESS', 'Estimasi 7–14 hari kerja', SHIPPING],
 ]
 const PAY_OPTIONS = [
   ['Kartu Kredit / Debit', 'Visa, Mastercard, Amex, JCB'],
@@ -55,24 +55,26 @@ export default function Checkout({ params }) {
   }
 
   const bottom = (
-    <ActionBar>
-      <Button
-        className="flex-1 cursor-pointer bg-black text-white hover:bg-neutral-900 border-none font-bold"
-        disabled={!summary.count}
-        style={{ opacity: summary.count ? 1 : 0.4 }}
-        onClick={() => {
-          notify('Pembayaran berhasil diverifikasi!')
-          nav.go('success', {
-            total,
-            ship: SHIP_OPTIONS[ship][0],
-            pay: PAY_OPTIONS[pay][0],
-            recipient: addressData.name,
-          })
-        }}
-      >
-        BAYAR {rp(total)}
-      </Button>
-    </ActionBar>
+    <div className="lg:hidden">
+      <ActionBar>
+        <Button
+          className="flex-1 cursor-pointer bg-black text-white hover:bg-neutral-900 border-none font-bold"
+          disabled={!summary.count}
+          style={{ opacity: summary.count ? 1 : 0.4 }}
+          onClick={() => {
+            notify('Pembayaran berhasil diverifikasi!')
+            nav.go('success', {
+              total,
+              ship: SHIP_OPTIONS[ship][0],
+              pay: PAY_OPTIONS[pay][0],
+              recipient: addressData.name,
+            })
+          }}
+        >
+          BAYAR {rp(total)}
+        </Button>
+      </ActionBar>
+    </div>
   )
 
   return (

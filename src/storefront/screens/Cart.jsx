@@ -64,20 +64,22 @@ export default function Cart() {
   }
 
   const bottom = count > 0 ? (
-    <ActionBar>
-      <div className="flex-1 flex flex-col gap-0.5">
-        <span className="t-caption text-muted">Total</span>
-        <span className="t-price-lg">{rp(finalTotal)}</span>
-      </div>
-      <Button
-        className="w-44 bg-black text-white font-bold border-none hover:bg-neutral-900"
-        disabled={!count}
-        style={{ opacity: count ? 1 : 0.4 }}
-        onClick={() => nav.go('checkout', { discountAmount, appliedPromo })}
-      >
-        CHECKOUT
-      </Button>
-    </ActionBar>
+    <div className="lg:hidden">
+      <ActionBar>
+        <div className="flex-1 flex flex-col gap-0.5">
+          <span className="t-caption text-muted">Total</span>
+          <span className="t-price-lg">{rp(finalTotal)}</span>
+        </div>
+        <Button
+          className="w-44 bg-black text-white font-bold border-none hover:bg-neutral-900"
+          disabled={!count}
+          style={{ opacity: count ? 1 : 0.4 }}
+          onClick={() => nav.go('checkout', { discountAmount, appliedPromo })}
+        >
+          CHECKOUT
+        </Button>
+      </ActionBar>
+    </div>
   ) : (
     <BottomNav active="cart" />
   )
@@ -133,7 +135,7 @@ export default function Cart() {
                     <span className="t-strong">-{rp(discountAmount)}</span>
                   </div>
                 )}
-                <SummaryRow label="Ongkos kirim · LOCAL EXPRESS" value={rp(shipping)} />
+                <SummaryRow label="Estimasi ongkos kirim" value={rp(shipping)} />
                 <Divider />
                 <SummaryRow strong label="Total" value={rp(finalTotal)} />
 
