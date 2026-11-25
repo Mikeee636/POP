@@ -86,10 +86,10 @@ export default function Home() {
                 type="button"
                 onClick={() => {
                   const chipMap = {
-                    'Semua Kotak Buta': 'Kotak Buta',
-                    'Figurine': 'Figurine',
-                    'Boneka Plush & Pendant': 'Vinyl Plush',
-                    'Aksesoris & Tas': 'Tas',
+                    'Blind Box': 'Blind Box',
+                    'Figures': 'Figures',
+                    'Vinyl Plush': 'Vinyl Plush',
+                    'Accessories': 'Accessories',
                   }
                   nav.tab('list', { category: label, chip: chipMap[label] || label })
                 }}

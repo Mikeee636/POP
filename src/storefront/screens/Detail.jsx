@@ -76,7 +76,7 @@ export default function Detail({ params }) {
           <div className="flex flex-wrap gap-2">
             <Badge kind="outline">{product.ship}</Badge>
             {product.tag && <Badge kind="red">{product.tag}</Badge>}
-            {isBox && <Badge kind="soft">KOTAK BUTA</Badge>}
+            {isBox && <Badge kind="soft">BLIND BOX</Badge>}
           </div>
           <h2 className="t-title">{product.name}</h2>
           <span className="t-price-lg">{rp(product.price)}</span>
@@ -143,7 +143,7 @@ export default function Detail({ params }) {
           </p>
           <div className="flex flex-col gap-2 p-4 rounded-xl bg-surface">
             <SummaryRow label="Karakter" value={ip.label} />
-            <SummaryRow label="Jenis" value={isBox ? 'Kotak Buta' : 'Figurine'} />
+            <SummaryRow label="Jenis" value={isBox ? 'Blind Box' : 'Figures'} />
             {isBox && <SummaryRow label="Isi Whole Set" value="12 kotak" />}
             <SummaryRow label="Pengiriman" value={product.ship} />
           </div>

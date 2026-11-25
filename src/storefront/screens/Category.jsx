@@ -18,10 +18,10 @@ export default function Category({ params }) {
   const initialChip = useMemo(() => {
     if (params?.chip && LIST_CHIPS.includes(params.chip)) return params.chip
     if (params?.category) {
-      if (params.category.includes('Kotak') || params.category.includes('Box')) return 'Kotak Buta'
-      if (params.category.includes('Figur')) return 'Figurine'
+      if (params.category.includes('Blind Box') || params.category.includes('Kotak') || params.category.includes('Box')) return 'Blind Box'
+      if (params.category.includes('Figur')) return 'Figures'
       if (params.category.includes('Plush') || params.category.includes('Boneka')) return 'Vinyl Plush'
-      if (params.category.includes('Tas') || params.category.includes('Aksesoris')) return 'Tas'
+      if (params.category.includes('Accessor') || params.category.includes('Tas') || params.category.includes('Aksesoris')) return 'Accessories'
       if (params.category.includes('MEGA')) return 'MEGA'
     }
     return LIST_CHIPS[0]
@@ -44,13 +44,13 @@ export default function Category({ params }) {
     }
 
     // Filter by chip category
-    if (activeChip === 'Kotak Buta') {
+    if (activeChip === 'Blind Box') {
       keys = keys.filter((k) => PRODUCTS[k].variant?.includes('Box') || PRODUCTS[k].variant === 'Single Box')
-    } else if (activeChip === 'Figurine') {
+    } else if (activeChip === 'Figures') {
       keys = keys.filter((k) => PRODUCTS[k].variant === 'Figurine' || PRODUCTS[k].variant?.includes('Figure'))
     } else if (activeChip === 'Vinyl Plush') {
       keys = keys.filter((k) => PRODUCTS[k].variant?.includes('Plush') || PRODUCTS[k].name.includes('Plush') || PRODUCTS[k].variant?.includes('Pendant'))
-    } else if (activeChip === 'Tas') {
+    } else if (activeChip === 'Accessories') {
       keys = keys.filter((k) => PRODUCTS[k].variant?.includes('Handbag') || PRODUCTS[k].name.includes('Handbag') || PRODUCTS[k].variant?.includes('Cup') || PRODUCTS[k].variant?.includes('Mug') || PRODUCTS[k].variant?.includes('Magnet'))
     } else if (activeChip === 'MEGA') {
       keys = keys.filter((k) => PRODUCTS[k].name.includes('MEGA') || PRODUCTS[k].variant?.includes('MEGA'))

@@ -315,10 +315,10 @@ export const WISH_START = {
 }
 
 export const CATEGORIES = [
-  ['Semua Kotak Buta', 'box'],
-  ['Figurine', 'sparkle'],
-  ['Boneka Plush & Pendant', 'heart'],
-  ['Aksesoris & Tas', 'bag'],
+  ['Blind Box', 'box'],
+  ['Figures', 'sparkle'],
+  ['Vinyl Plush', 'heart'],
+  ['Accessories', 'bag'],
 ]
 
 export const MEGA_ITEMS = [
@@ -330,7 +330,7 @@ export const POPULAR_KEYS = ['hrn_2', 'mly_3', 'skp_3', 'mst_4', 'hrn_3', 'mst_1
 
 export const LIST_KEYS = Object.keys(PRODUCTS)
 
-export const LIST_CHIPS = ['Semua', 'Kotak Buta', 'Figurine', 'Vinyl Plush', 'Tas', 'MEGA']
+export const LIST_CHIPS = ['Semua', 'Blind Box', 'Figures', 'Vinyl Plush', 'Accessories', 'MEGA']
 
 export const SEARCH_POPULAR = [
   'HIRONO',
