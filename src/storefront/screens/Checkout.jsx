@@ -54,6 +54,20 @@ export default function Checkout({ params }) {
     notify('Alamat pengiriman diperbarui!')
   }
 
+  const handlePay = () => {
+    notify('Pembayaran berhasil diverifikasi!')
+    nav.go('success', {
+      total,
+      subtotal: summary.subtotal,
+      shipFee,
+      discountAmount,
+      items: filled,
+      ship: SHIP_OPTIONS[ship][0],
+      pay: PAY_OPTIONS[pay][0],
+      recipient: addressData.name,
+    })
+  }
+
   const bottom = (
     <div className="lg:hidden">
       <ActionBar>
@@ -61,15 +75,7 @@ export default function Checkout({ params }) {
           className="flex-1 cursor-pointer bg-black text-white hover:bg-neutral-900 border-none font-bold"
           disabled={!summary.count}
           style={{ opacity: summary.count ? 1 : 0.4 }}
-          onClick={() => {
-            notify('Pembayaran berhasil diverifikasi!')
-            nav.go('success', {
-              total,
-              ship: SHIP_OPTIONS[ship][0],
-              pay: PAY_OPTIONS[pay][0],
-              recipient: addressData.name,
-            })
-          }}
+          onClick={handlePay}
         >
           BAYAR {rp(total)}
         </Button>
@@ -161,15 +167,7 @@ export default function Checkout({ params }) {
               className="w-full mt-3 hidden lg:flex font-bold justify-center bg-black text-white hover:bg-neutral-900 border-none cursor-pointer"
               disabled={!summary.count}
               style={{ opacity: summary.count ? 1 : 0.4 }}
-              onClick={() => {
-                notify('Pembayaran berhasil diverifikasi!')
-                nav.go('success', {
-                  total,
-                  ship: SHIP_OPTIONS[ship][0],
-                  pay: PAY_OPTIONS[pay][0],
-                  recipient: addressData.name,
-                })
-              }}
+              onClick={handlePay}
             >
               BAYAR SEKARANG ({rp(total)})
             </Button>

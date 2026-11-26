@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { formatIDR } from '../utils/formatters';
 import { ProductModal } from '../components/modals/ProductModal';
+import { StockModal } from '../components/modals/StockModal';
 
 export const ProductManagement = () => {
   const { products, ips, deleteProduct, updateStock, showToast } = useStore();
@@ -32,6 +33,7 @@ export const ProductManagement = () => {
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalProductData, setModalProductData] = useState(null);
+  const [quickStockProduct, setQuickStockProduct] = useState(null);
 
   // Filtered and Sorted Products
   const filteredProducts = useMemo(() => {
@@ -74,15 +76,7 @@ export const ProductManagement = () => {
   };
 
   const handleQuickStock = (product) => {
-    const promptVal = prompt(`Ubah jumlah persediaan stok untuk "${product.name}":`, product.stock);
-    if (promptVal !== null) {
-      const val = parseInt(promptVal, 10);
-      if (!isNaN(val) && val >= 0) {
-        updateStock(product.id, val);
-      } else {
-        showToast('Jumlah stok harus berupa angka positif!', 'error');
-      }
-    }
+    setQuickStockProduct(product);
   };
 
   const handleDelete = (product) => {
@@ -452,6 +446,14 @@ export const ProductManagement = () => {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         initialData={modalProductData}
+      />
+
+      {/* Custom Stock Modal */}
+      <StockModal
+        isOpen={!!quickStockProduct}
+        onClose={() => setQuickStockProduct(null)}
+        product={quickStockProduct}
+        mode="set"
       />
     </div>
   );

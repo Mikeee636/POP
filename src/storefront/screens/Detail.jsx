@@ -22,6 +22,7 @@ export default function Detail({ params }) {
 
   const [variant, setVariant] = useState(0)
   const [qty, setQty] = useState(1)
+  const activePrice = (variants[variant] || variants[0])[2]
 
   const handleAddToCart = () => {
     const cartKey = product.cart || product.id
@@ -79,7 +80,7 @@ export default function Detail({ params }) {
             {isBox && <Badge kind="soft">BLIND BOX</Badge>}
           </div>
           <h2 className="t-title">{product.name}</h2>
-          <span className="t-price-lg">{rp(product.price)}</span>
+          <span className="t-price-lg">{rp(activePrice)}</span>
         </section>
 
         {/* Varian */}

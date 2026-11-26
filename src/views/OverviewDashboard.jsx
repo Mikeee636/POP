@@ -26,6 +26,7 @@ import {
 } from 'recharts';
 import { SALES_TREND_DATA } from '../data/mockData';
 import { OrderModal } from '../components/modals/OrderModal';
+import { StockModal } from '../components/modals/StockModal';
 
 const MONO_SHADES = ['#18181b', '#3f3f46', '#71717a', '#a1a1aa', '#d4d4d8', '#52525b'];
 
@@ -33,6 +34,7 @@ export const OverviewDashboard = () => {
   const { analytics, orders, products, ips, updateStock, setActiveTab, theme, adminUser } = useStore();
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+  const [stockProduct, setStockProduct] = useState(null);
 
   // Status mapping - Monochrome Minimalist
   const statusBadges = {
@@ -354,11 +356,8 @@ export const OverviewDashboard = () => {
                       </div>
                     </div>
                     <button
-                      onClick={() => {
-                        const add = prompt(`Tambah stok untuk ${p.name}:`, '20');
-                        if (add) updateStock(p.id, p.stock + parseInt(add, 10));
-                      }}
-                      className="px-2.5 py-1 text-xs font-bold rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-sm hover:bg-black transition flex-shrink-0"
+                      onClick={() => setStockProduct(p)}
+                      className="px-2.5 py-1 text-xs font-bold rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-sm hover:bg-black transition flex-shrink-0 cursor-pointer"
                     >
                       + Tambah
                     </button>
@@ -402,6 +401,14 @@ export const OverviewDashboard = () => {
         isOpen={isOrderModalOpen}
         onClose={() => setIsOrderModalOpen(false)}
         order={selectedOrder}
+      />
+
+      {/* Custom Add Stock Modal */}
+      <StockModal
+        isOpen={!!stockProduct}
+        onClose={() => setStockProduct(null)}
+        product={stockProduct}
+        mode="add"
       />
     </div>
   );
