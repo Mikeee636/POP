@@ -17,7 +17,7 @@ export default function Wishlist() {
       <div className="px-4 pt-2 pb-8 flex flex-col gap-4">
         {items.length > 0 ? (
           <>
-            <p className="t-caption text-muted">Ketuk ikon hati untuk menghapus, atau Masukkan ke keranjang untuk langsung beli.</p>
+            <p className="t-caption text-muted">Ketuk ikon hati untuk menghapus, atau Tambah ke Keranjang untuk langsung beli.</p>
             <ProductGrid>
               {items.map((id) => {
                 const p = PRODUCTS[CART_ITEMS[id].key]

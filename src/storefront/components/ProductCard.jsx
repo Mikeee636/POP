@@ -55,10 +55,15 @@ export default function ProductCard({ product, onOpen, className, directToCart =
             addToCart(cartKey)
             if (directToCart) nav.go('cart')
           }}
-          className="t-label h-9 w-full rounded-lg bg-black text-white inline-flex items-center justify-center active:opacity-80 hover:bg-neutral-800 transition-colors cursor-pointer border-none font-bold uppercase"
+          className={cx(
+            'h-9 w-full rounded-lg bg-black text-white inline-flex items-center justify-center active:opacity-80 hover:bg-neutral-800 transition-colors cursor-pointer border-none font-bold uppercase px-2',
+            directToCart
+              ? 'text-[9.5px] sm:text-[10px] tracking-[0.02em] sm:tracking-[0.04em] leading-none whitespace-nowrap'
+              : 't-label'
+          )}
         >
           {directToCart
-            ? (qty > 0 ? `MASUKKAN KE KERANJANG (${qty})` : 'MASUKKAN KE KERANJANG')
+            ? 'TAMBAH KE KERANJANG'
             : (qty > 0 ? `${qty} DI KERANJANG` : 'MASUKKAN KE KERANJANG')}
         </button>
       ) : (
