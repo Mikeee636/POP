@@ -58,7 +58,7 @@ function ReceiptBody({
         </div>
 
         {/* Rincian Pembelian (Dropdown: Barang yang dipesan & sudah dibayar + info transaksi) */}
-        <div className="w-full bg-white rounded-xl border border-line/80 overflow-hidden flex flex-col min-h-0">
+        <div className={cx('w-full bg-white rounded-xl border border-line/80 overflow-hidden flex flex-col min-h-0', detailsOpen && isMobile && 'flex-1')}>
           <button
             type="button"
             onClick={onToggleDetails}
@@ -84,12 +84,12 @@ function ReceiptBody({
             {detailsOpen && (
               <motion.div
                 initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
+                animate={{ height: isMobile ? '100%' : 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="overflow-hidden border-t border-line/70"
+                className={cx('overflow-hidden border-t border-line/70', isMobile && 'flex-1 min-h-0 flex flex-col')}
               >
-                <div className={cx('px-4 py-3 flex flex-col gap-3', isMobile && 'max-h-[30dvh] overflow-y-auto')}>
+                <div className={cx('px-4 py-3 flex flex-col gap-3', isMobile && 'flex-1 min-h-0 overflow-y-auto')}>
                   {/* Daftar Barang yang Dipesan & Dibayar */}
                   {items.length > 0 && (
                     <div className="flex flex-col gap-2.5 pb-3 border-b border-line/60">
@@ -97,16 +97,18 @@ function ReceiptBody({
                         <span className="text-xs font-semibold text-muted uppercase tracking-wider">Barang Dibayar</span>
                         <span className="text-[11px] font-bold text-[#16A34A]">✓ Lunas</span>
                       </div>
-                      {items.map(({ id, product: p, qty, total: lineTotal }) => (
-                        <div key={id} className="flex items-center gap-3">
-                          <Thumb product={p} text={false} className="w-11 h-11 rounded-lg shrink-0 border border-line/60" />
-                          <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                            <span className="text-xs font-semibold text-ink truncate">{p.name}</span>
-                            <span className="text-[11px] text-muted">{qty} × {rp(p.price)}</span>
+                      <div className="flex flex-col gap-2.5 max-h-[200px] overflow-y-auto pr-1">
+                        {items.map(({ id, product: p, qty, total: lineTotal }) => (
+                          <div key={id} className="flex items-center gap-3">
+                            <Thumb product={p} text={false} className="w-11 h-11 rounded-lg shrink-0 border border-line/60" />
+                            <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                              <span className="text-xs font-semibold text-ink truncate">{p.name}</span>
+                              <span className="text-[11px] text-muted">{qty} × {rp(p.price)}</span>
+                            </div>
+                            <span className="text-xs font-bold text-ink shrink-0">{rp(lineTotal)}</span>
                           </div>
-                          <span className="text-xs font-bold text-ink shrink-0">{rp(lineTotal)}</span>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   )}
 

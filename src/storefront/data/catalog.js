@@ -304,7 +304,7 @@ export const PRODUCTS = {
 }
 
 export const CART_ITEMS = Object.fromEntries(
-  Object.keys(PRODUCTS).map((k) => [k, { key: k, start: k === 'hrn_2' ? 2 : 0 }])
+  Object.keys(PRODUCTS).map((k) => [k, { key: k, start: k === 'hrn_2' ? 1 : 0 }])
 )
 
 export const WISH_START = {

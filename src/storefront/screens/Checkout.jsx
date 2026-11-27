@@ -141,16 +141,18 @@ export default function Checkout({ params }) {
         <section className="px-4 flex flex-col gap-3">
           <h2 className="t-heading">Ringkasan Pesanan</h2>
           <div className="flex flex-col gap-3 p-4 rounded-xl bg-surface">
-            {filled.map(({ id, product: p, qty, total: lineTotal }) => (
-              <div key={id} className="flex items-center gap-3">
-                <Thumb product={p} text={false} className="w-12 h-12 rounded-lg shrink-0" />
-                <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                  <span className="t-caption truncate font-medium">{p.name}</span>
-                  <span className="t-caption text-muted">{qty} × {rp(p.price)}</span>
+            <div className="flex flex-col gap-3 max-h-[220px] overflow-y-auto pr-1">
+              {filled.map(({ id, product: p, qty, total: lineTotal }) => (
+                <div key={id} className="flex items-center gap-3">
+                  <Thumb product={p} text={false} className="w-12 h-12 rounded-lg shrink-0" />
+                  <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <span className="t-caption truncate font-medium">{p.name}</span>
+                    <span className="t-caption text-muted">{qty} × {rp(p.price)}</span>
+                  </div>
+                  <span className="t-strong shrink-0">{rp(lineTotal)}</span>
                 </div>
-                <span className="t-strong">{rp(lineTotal)}</span>
-              </div>
-            ))}
+              ))}
+            </div>
             <Divider />
             <SummaryRow label="Subtotal" value={rp(summary.subtotal)} />
             {discountAmount > 0 && (
