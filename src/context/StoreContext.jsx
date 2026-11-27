@@ -148,7 +148,9 @@ export const StoreProvider = ({ children }) => {
   const [adminUser, setAdminUser] = useState(() => safeParse(STORAGE_KEYS.ADMIN, DEFAULT_ADMIN));
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
     try {
-      const savedAuth = localStorage.getItem('popmart_react_is_authenticated');
+      // Hapus status login persisten di localStorage agar setiap buka web baru selalu ke /login dulu
+      localStorage.removeItem('popmart_react_is_authenticated');
+      const savedAuth = sessionStorage.getItem('popmart_react_is_authenticated');
       return savedAuth !== null ? JSON.parse(savedAuth) : false;
     } catch {
       return false;
@@ -165,7 +167,7 @@ export const StoreProvider = ({ children }) => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('popmart_react_is_authenticated', JSON.stringify(isAuthenticated));
+      sessionStorage.setItem('popmart_react_is_authenticated', JSON.stringify(isAuthenticated));
     } catch (e) {
       console.warn('Failed to save auth status:', e);
     }
@@ -236,7 +238,7 @@ export const StoreProvider = ({ children }) => {
     try {
       localStorage.setItem(STORAGE_KEYS.ADMIN, JSON.stringify(finalData));
       localStorage.setItem('popmart_react_current_user', JSON.stringify(finalData));
-      localStorage.setItem('popmart_react_is_authenticated', JSON.stringify(true));
+      sessionStorage.setItem('popmart_react_is_authenticated', JSON.stringify(true));
     } catch (e) {}
 
     // Role-based routing: Admin ke Dashboard Admin, Customer ke Halaman Toko
