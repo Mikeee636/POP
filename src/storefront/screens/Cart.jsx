@@ -3,7 +3,6 @@ import { useShop } from '../context/ShopContext'
 import { ActionBar, BackHeader, BottomNav, Screen } from '../components/Layout'
 import Icon from '../components/Icon'
 import { HeartButton } from '../components/ProductCard'
-import WishStrip from '../components/WishStrip'
 import { Button, Divider, IconBtn, Stepper, SummaryRow, Thumb } from '../components/ui'
 import { rp } from '../utils/format'
 
@@ -101,15 +100,13 @@ export default function Cart() {
           )}
         </section>
 
-        <WishStrip />
-
         {count > 0 && (
           <>
             <section className="px-4 flex flex-col gap-2">
               <h2 className="t-heading">Kode promo</h2>
               <form onSubmit={applyPromo} className="flex items-center gap-2">
-                <label className="flex-1 flex items-center gap-2.5 h-[52px] px-4 rounded-[10px] border border-line focus-within:border-ink bg-white">
-                  <Icon name="tag" size={20} color="#6B6B6B" />
+                <label className="flex-1 flex items-center gap-3 h-[52px] px-4 rounded-2xl border-[1.5px] border-zinc-400/80 focus-within:border-zinc-900 focus-within:ring-2 focus-within:ring-zinc-900/10 bg-white shadow-sm transition-all">
+                  <Icon name="tag" size={20} color="#3F3F46" />
                   <input
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value)}

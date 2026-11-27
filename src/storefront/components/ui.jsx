@@ -111,15 +111,17 @@ export function HScroll({ children, gap = 8, className, style }) {
 export function Field({ label, icon, focus, ...rest }) {
   return (
     <label className="flex flex-col gap-2">
-      {label && <span className="t-caption text-ink2">{label}</span>}
+      {label && <span className="t-caption text-ink2 font-semibold">{label}</span>}
       <span
         className={cx(
-          'flex items-center gap-3 h-[52px] px-4 rounded-[10px] bg-white',
-          focus ? 'border-[1.5px] border-ink' : 'border border-line focus-within:border-ink',
+          'flex items-center gap-3 h-[52px] px-4 rounded-2xl bg-white shadow-sm transition-all',
+          focus
+            ? 'border-[1.5px] border-zinc-900 ring-2 ring-zinc-900/10'
+            : 'border-[1.5px] border-zinc-400/80 focus-within:border-zinc-900 focus-within:ring-2 focus-within:ring-zinc-900/10',
         )}
       >
-        <input className="t-body flex-1 min-w-0 bg-transparent outline-none placeholder:text-muted" {...rest} />
-        {icon && <Icon name={icon} size={20} color="#6B6B6B" />}
+        <input className="t-body flex-1 min-w-0 bg-transparent outline-none placeholder:text-zinc-400 text-zinc-900" {...rest} />
+        {icon && <Icon name={icon} size={20} color="#3F3F46" />}
       </span>
     </label>
   )

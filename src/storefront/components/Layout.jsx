@@ -41,7 +41,7 @@ export function UserButton() {
 // ---------- mobile headers (hidden on desktop) ----------
 
 function HeaderShell({ children }) {
-  return <header className="lg:hidden shrink-0 bg-white border-b border-line z-10 pt-[env(safe-area-inset-top,0px)]">{children}</header>
+  return <header className="lg:hidden sticky top-0 shrink-0 bg-white border-b border-line z-30 pt-[env(safe-area-inset-top,0px)]">{children}</header>
 }
 
 export function LogoHeader() {
@@ -108,7 +108,7 @@ export function BottomNav({ active }) {
   const { nav, summary } = useShop()
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 lg:hidden z-40 bg-white border-t border-line shadow-[0_-2px_12px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom,0px)]">
+    <nav className="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto lg:hidden z-40 bg-white border-t border-line shadow-[0_-2px_12px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom,0px)]">
       <div className="w-full max-w-[480px] mx-auto h-[54px] px-2 flex items-center justify-around">
         {TABS.map(([label, ic, target]) => {
           const on = target === active
@@ -144,7 +144,7 @@ export function BottomNav({ active }) {
 
 export function ActionBar({ children }) {
   return (
-    <div className="fixed lg:static bottom-0 inset-x-0 z-40 bg-white shadow-bar pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] lg:pb-3 border-t border-line/60">
+    <div className="fixed lg:static bottom-0 inset-x-0 max-w-[480px] lg:max-w-none mx-auto z-40 bg-white shadow-bar pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] lg:pb-3 border-t border-line/60">
       <div className="flex items-center gap-3 px-4 w-full max-w-[480px] lg:max-w-[640px] mx-auto">{children}</div>
     </div>
   )
@@ -163,7 +163,7 @@ function DesktopNav() {
   const current = stack[stack.length - 1].name
   const go = (name) => (name === 'orders' ? nav.go('orders', { tab: 'unpaid' }) : nav.tab(name))
   return (
-    <header className="hidden lg:block shrink-0 bg-white border-b border-line z-20">
+    <header className="hidden lg:block sticky top-0 shrink-0 bg-white border-b border-line z-30">
       <div className="mx-auto max-w-[1120px] h-[72px] px-8 flex items-center gap-8">
         <button type="button" onClick={() => nav.tab('home')} aria-label="POP MART" className="cursor-pointer">
           <img src={asset('logo-wordmark.png')} alt="POP MART" className="h-8 w-auto" />
@@ -183,15 +183,8 @@ function DesktopNav() {
             </button>
           ))}
         </nav>
-        <button
-          type="button"
-          onClick={() => nav.go('search')}
-          className="ml-auto flex items-center gap-2.5 h-11 w-72 px-3.5 rounded-[10px] bg-surface text-left cursor-pointer hover:bg-neutral-100 transition-colors"
-        >
-          <Icon name="search" size={20} />
-          <span className="t-body text-muted">Cari produk…</span>
-        </button>
-        <div className="flex items-center">
+        <div className="ml-auto flex items-center">
+          <IconBtn name="search" label="Cari" onClick={() => nav.go('search')} />
           <WishButton />
           <BagButton />
           <UserButton />

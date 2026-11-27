@@ -25,8 +25,8 @@ export default function Search() {
   const header = (
     <header className="lg:hidden shrink-0 bg-white border-b border-line z-10 pt-[env(safe-area-inset-top,0px)]">
       <div className="h-[60px] py-2 pl-4 pr-2 flex items-center gap-2">
-        <label className="flex-1 flex items-center gap-2.5 h-11 px-3.5 rounded-[10px] bg-surface">
-          <Icon name="search" size={20} />
+        <label className="flex-1 flex items-center gap-3 h-11 px-4 rounded-2xl bg-white border-[1.5px] border-zinc-400/80 focus-within:border-zinc-900 focus-within:ring-2 focus-within:ring-zinc-900/10 shadow-sm transition-all">
+          <Icon name="search" size={20} color="#3F3F46" />
           <input
             autoFocus
             value={query}
@@ -46,8 +46,8 @@ export default function Search() {
     <Screen header={header}>
       <div className="flex flex-col gap-8 pt-4 pb-8">
         <div className="hidden lg:flex px-4">
-          <label className="flex-1 flex items-center gap-2.5 h-12 px-4 rounded-[10px] bg-surface">
-            <Icon name="search" size={20} />
+          <label className="flex-1 flex items-center gap-3 h-12 px-4 rounded-2xl bg-white border-[1.5px] border-zinc-400/80 focus-within:border-zinc-900 focus-within:ring-2 focus-within:ring-zinc-900/10 shadow-sm transition-all">
+            <Icon name="search" size={20} color="#3F3F46" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}

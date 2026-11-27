@@ -136,7 +136,7 @@ export const OrderManagement = () => {
                 <th className="py-3 px-4">Total Tagihan</th>
                 <th className="py-3 px-4">Pembayaran</th>
                 <th className="py-3 px-4">Status Pesanan</th>
-                <th className="py-3 px-4 text-right">Aksi</th>
+                <th className="py-3 px-4 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
@@ -188,7 +188,7 @@ export const OrderManagement = () => {
                         {statusLabels[o.orderStatus] || o.orderStatus}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-right">
+                    <td className="py-3.5 px-4 text-center">
                       <button
                         onClick={() => handleOpenModal(o)}
                         className="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100 font-bold text-xs transition"

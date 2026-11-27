@@ -175,7 +175,7 @@ export const UserManagement = () => {
                 <th className="py-3 px-4">Total Belanja</th>
                 <th className="py-3 px-4">Pesanan</th>
                 <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Aksi</th>
+                <th className="py-3 px-4 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
@@ -229,8 +229,8 @@ export const UserManagement = () => {
                         {u.status === 'active' ? 'Aktif' : 'Diblokir'}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-right">
-                      <div className="flex items-center justify-end gap-1">
+                    <td className="py-3 px-4 text-center">
+                      <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => handleOpenDetail(u)}
                           title="Lihat Riwayat & Profil"

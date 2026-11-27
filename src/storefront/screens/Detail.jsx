@@ -114,7 +114,7 @@ export default function Detail({ params }) {
               className="flex-1 h-12 bg-black text-white hover:bg-neutral-900 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all border-none"
             >
               <Icon name="bag" size={18} color="#ffffff" />
-              MASUKAN KE KERANJANG
+              MASUKKAN KE KERANJANG
             </Button>
             <Button
               onClick={handleCheckout}

@@ -65,22 +65,8 @@ export const Header = ({ onToggleSidebar }) => {
           </div>
         </div>
 
-        {/* Right: Theme Toggle & Profile Menu */}
+        {/* Right: Profile Menu */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Theme Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            className="p-2.5 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition border border-transparent hover:border-zinc-200 dark:border-zinc-800"
-            aria-label="Ganti Tema"
-            title={theme === 'dark' ? 'Ganti ke Tema Terang' : 'Ganti ke Tema Gelap'}
-          >
-            {theme === 'dark' ? (
-              <Sun className="w-5 h-5 text-zinc-200" />
-            ) : (
-              <Moon className="w-5 h-5 text-zinc-800" />
-            )}
-          </button>
-
           {/* Profile Button with Dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button

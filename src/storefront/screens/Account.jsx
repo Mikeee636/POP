@@ -4,6 +4,7 @@ import { BottomNav, Screen, TitleHeader } from '../components/Layout'
 import Icon from '../components/Icon'
 import { Button, CountDot, Divider, Field, ListRow, SectionHead } from '../components/ui'
 import { ORDERS, ORDER_TABS } from '../data/catalog'
+import { LogoutConfirmModal } from '../../components/modals/ProfileModal'
 
 export default function Account() {
   const { nav, notify, wishCount } = useShop()
@@ -130,15 +131,7 @@ export default function Account() {
             label="Keluar"
             danger
             last
-            onClick={() => {
-              try {
-                localStorage.removeItem('popmart_react_current_user')
-                localStorage.removeItem('popmart_react_admin_user')
-                localStorage.setItem('popmart_react_is_authenticated', 'false')
-              } catch (e) {}
-              window.location.hash = '#/login'
-              window.location.reload()
-            }}
+            onClick={() => setActiveModal('logout')}
           />
         </section>
       </div>
@@ -401,6 +394,12 @@ export default function Account() {
           </div>
         </div>
       )}
+      {/* Konfirmasi Logout (sama seperti di Dashboard Admin) */}
+      <LogoutConfirmModal
+        isOpen={activeModal === 'logout'}
+        onClose={() => setActiveModal(null)}
+        message="Apakah Anda yakin ingin keluar dari akun Anda? Anda dapat masuk kembali kapan saja."
+      />
     </Screen>
   )
 }

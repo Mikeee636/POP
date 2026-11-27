@@ -91,31 +91,19 @@ if (typeof window !== 'undefined') {
 }
 
 export const StoreProvider = ({ children }) => {
-  // Theme state
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
-    } catch {
-      return 'light';
-    }
-  });
+  // Mode malam dinonaktifkan: selalu gunakan tema terang
+  const [theme] = useState('light');
 
   useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.remove('dark');
     try {
-      localStorage.setItem(STORAGE_KEYS.THEME, theme);
+      localStorage.setItem(STORAGE_KEYS.THEME, 'light');
     } catch (e) {
       console.warn('Failed to save theme:', e);
     }
-  }, [theme]);
+  }, []);
 
-  const toggleTheme = () => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
-  };
+  const toggleTheme = () => {};
 
   // Toast state
   const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
@@ -183,7 +171,8 @@ export const StoreProvider = ({ children }) => {
     try {
       localStorage.removeItem(STORAGE_KEYS.ADMIN);
       localStorage.removeItem('popmart_react_current_user');
-      localStorage.setItem('popmart_react_is_authenticated', JSON.stringify(false));
+      localStorage.removeItem('popmart_react_is_authenticated');
+      sessionStorage.removeItem('popmart_react_is_authenticated');
     } catch (e) {}
     showToast('Anda telah keluar dari sesi.', 'info');
     window.location.hash = '#/login';

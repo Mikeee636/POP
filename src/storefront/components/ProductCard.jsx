@@ -28,42 +28,11 @@ export function HeartButton({ id, kind = 'float' }) {
   )
 }
 
-function CartCounter({ product }) {
-  const { cart, setQty, addToCart } = useShop()
+export default function ProductCard({ product, onOpen, className, directToCart = false }) {
+  const { cart, addToCart, nav } = useShop()
   const cartKey = product.cart || product.id
   const qty = cart[cartKey] || 0
-  if (qty === 0) {
-    return (
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation()
-          addToCart(cartKey)
-        }}
-        className="t-label h-9 w-full rounded-lg bg-black text-white inline-flex items-center justify-center gap-1.5 active:opacity-80 hover:bg-neutral-800 transition-colors cursor-pointer border-none font-bold"
-      >
-        <Icon name="plus" size={14} color="#ffffff" />
-        Masukan ke keranjang
-      </button>
-    )
-  }
-  return (
-    <div
-      onClick={(e) => e.stopPropagation()}
-      className="h-9 w-full rounded-lg bg-black text-white inline-flex items-center justify-between border-none"
-    >
-      <button type="button" aria-label="Kurang" className="w-9 h-9 inline-flex items-center justify-center cursor-pointer hover:opacity-80" onClick={() => setQty(cartKey, qty - 1)}>
-        <Icon name="minus" size={16} color="#ffffff" />
-      </button>
-      <span className="t-caption font-semibold">{qty} di keranjang</span>
-      <button type="button" aria-label="Tambah" className="w-9 h-9 inline-flex items-center justify-center cursor-pointer hover:opacity-80" onClick={() => setQty(cartKey, qty + 1)}>
-        <Icon name="plus" size={16} color="#ffffff" />
-      </button>
-    </div>
-  )
-}
 
-export default function ProductCard({ product, onOpen, className }) {
   return (
     <div className={cx('flex flex-col gap-2.5 min-w-0 text-left', className)}>
       <div role="link" tabIndex={0} onClick={onOpen} onKeyDown={(e) => e.key === 'Enter' && onOpen()} className="flex flex-col gap-2.5 cursor-pointer">
@@ -79,14 +48,26 @@ export default function ProductCard({ product, onOpen, className }) {
         </div>
       </div>
       {product.cart ? (
-        <CartCounter product={product} />
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            addToCart(cartKey)
+            if (directToCart) nav.go('cart')
+          }}
+          className="t-label h-9 w-full rounded-lg bg-black text-white inline-flex items-center justify-center active:opacity-80 hover:bg-neutral-800 transition-colors cursor-pointer border-none font-bold uppercase"
+        >
+          {directToCart
+            ? (qty > 0 ? `MASUKKAN KE KERANJANG (${qty})` : 'MASUKKAN KE KERANJANG')
+            : (qty > 0 ? `${qty} DI KERANJANG` : 'MASUKKAN KE KERANJANG')}
+        </button>
       ) : (
         <button
           type="button"
           onClick={onOpen}
-          className="t-label h-9 w-full rounded-lg border border-line text-ink2 inline-flex items-center justify-center active:opacity-70"
+          className="t-label h-9 w-full rounded-lg border border-line text-ink2 inline-flex items-center justify-center active:opacity-70 uppercase"
         >
-          Lihat detail
+          LIHAT DETAIL
         </button>
       )}
     </div>

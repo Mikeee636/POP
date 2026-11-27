@@ -264,8 +264,7 @@ export const ProductManagement = () => {
                   <th className="py-3 px-4">Harga Jual</th>
                   <th className="py-3 px-4">Stok Gudang</th>
                   <th className="py-3 px-4">Terjual</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Aksi</th>
+                  <th className="py-3 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
@@ -327,16 +326,8 @@ export const ProductManagement = () => {
                       <td className="py-3 px-4 font-semibold text-zinc-700 dark:text-zinc-300">
                         {p.sold || 0} pcs
                       </td>
-                      <td className="py-3 px-4">
-                        <span
-                          className={`inline-block w-2 h-2 rounded-full ${
-                            p.status === 'active' ? 'bg-zinc-900 dark:bg-white' : 'bg-zinc-300 dark:bg-zinc-700'
-                          }`}
-                          title={p.status}
-                        ></span>
-                      </td>
-                      <td className="py-3 px-4 text-right">
-                        <div className="flex items-center justify-end gap-1">
+                      <td className="py-3 px-4 text-center">
+                        <div className="flex items-center justify-center gap-1">
                           <button
                             onClick={() => handleQuickStock(p)}
                             title="Ubah Stok Cepat"

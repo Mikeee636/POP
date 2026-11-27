@@ -129,7 +129,7 @@ export const EditProfileModal = ({ isOpen, onClose }) => {
 };
 
 // Modal 2: Logout Confirmation (Konfirmasi Logout)
-export const LogoutConfirmModal = ({ isOpen, onClose }) => {
+export const LogoutConfirmModal = ({ isOpen, onClose, message }) => {
   const { logoutAdmin } = useStore();
 
   if (!isOpen) return null;
@@ -151,7 +151,7 @@ export const LogoutConfirmModal = ({ isOpen, onClose }) => {
             Konfirmasi Logout
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed">
-            Apakah Anda yakin ingin keluar dari sesi admin? Anda dapat masuk kembali kapan saja.
+            {message || 'Apakah Anda yakin ingin keluar dari sesi admin? Anda dapat masuk kembali kapan saja.'}
           </p>
         </div>
 
@@ -159,14 +159,14 @@ export const LogoutConfirmModal = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold hover:bg-zinc-50 dark:hover:bg-zinc-700 transition"
+            className="flex-1 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold hover:bg-zinc-50 dark:hover:bg-zinc-700 transition cursor-pointer"
           >
             Batal
           </button>
           <button
             type="button"
             onClick={handleConfirm}
-            className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition"
+            className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
           >
             Ya, Logout
           </button>
